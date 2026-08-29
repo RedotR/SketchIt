@@ -1,0 +1,39 @@
+.game-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  max-width: 800px;
+  flex-wrap: wrap;
+}
+
+.game-status-round {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.game-status-headline {
+  font-weight: 600;
+  flex: 1;
+}
+
+.game-status-hint {
+  font-family: ui-monospace, monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.game-status-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 32px;
+  text-align: right;
+}

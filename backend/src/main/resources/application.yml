@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${DB_NAME:drawguess}
+    username: ${DB_USERNAME:drawguess}
+    password: ${DB_PASSWORD:drawguess}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # 'update' auto-migrates the schema from entities, which is convenient for a
+      # portfolio project. A real production service would use Flyway/Liquibase
+      # migrations instead so schema changes are reviewed and versioned like code.
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    # Overridden via the JWT_SECRET env var in any real deployment. This default
+    # only exists so the app boots out of the box for local dev.
+    secret: ${JWT_SECRET:dev-only-secret-key-change-me-please-this-is-not-secure-32bytes}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24h
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+  room:
+    min-players: 3
+    max-players: 8
+
+  round:
+    choosing-seconds: ${ROUND_CHOOSING_SECONDS:15} # time the drawer has to pick a word
+    drawing-seconds: ${ROUND_DRAWING_SECONDS:80}   # time everyone else has to guess
+    round-end-seconds: ${ROUND_END_SECONDS:5}      # "the word was X" display before the next turn
+
+logging:
+  level:
+    com.drawguess.backend: DEBUG

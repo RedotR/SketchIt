@@ -1,0 +1,25 @@
+# --- Backend (Maven/Java) ---
+backend/target/
+*.class
+*.jar
+HELP.md
+
+# --- Frontend (Node/Vite) ---
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.local
+
+# --- Env / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# --- Logs ---
+*.log

@@ -1,0 +1,17 @@
+# Used only by @ActiveProfiles("test"). Points at an in-memory H2 database so the
+# full Spring context (JPA, Security, WebSocket) can be verified in tests without
+# a real Postgres instance running.
+spring:
+  datasource:
+    url: jdbc:h2:mem:drawguess;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: test-only-secret-key-not-for-real-use-32bytes-minimum
+    expiration-ms: 3600000
